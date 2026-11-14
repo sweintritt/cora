@@ -162,10 +162,17 @@ options:
 
 ## Install
 
-To install cora, you can create (currently only) an rpm packge and install it.
+Build a wheel:
 
 ```bash
-$ make rpm
+$ python -m pip install build
+$ make wheel
+```
+
+Install the generated wheel with [pipx](https://pipx.pypa.io/):
+
+```bash
+$ pipx install dist/cora-*.whl
 ```
 
 # Dependencies

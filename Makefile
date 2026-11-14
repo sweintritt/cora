@@ -1,10 +1,10 @@
-.PHONY: clean rpm test
+.PHONY: clean test wheel
 
-rpm:
-	python setup.py bdist_rpm
+wheel:
+	python -m build --wheel
 
 clean:
-	python setup.py clean
+	rm -rf build dist src/cora.egg-info
 
 test:
 	PYTHONPATH=src python -m unittest discover -s tests/ -v
