@@ -83,6 +83,66 @@ class CoraAppTests(unittest.TestCase):
 
         asyncio.run(verify_headers())
 
+    def test_playing_and_history_sections_have_fixed_height(self) -> None:
+        class EmptyStations:
+            def find_all_by_keywords(self, keywords):
+                return []
+
+        class Settings:
+            def save(self, key, value):
+                pass
+
+        class Player:
+            def get_state(self):
+                return PlaybackState.STOPPED
+
+            def get_now_playing(self):
+                return ""
+
+            def get_error(self):
+                return ""
+
+        async def verify_section_heights() -> None:
+            app = CoraApp(EmptyStations(), Settings(), Player())
+            async with app.run_test(size=(100, 40)) as pilot:
+                await pilot.pause()
+                self.assertEqual(4, app.query_one("#playing").region.height)
+                self.assertEqual(4, app.query_one("#history").region.height)
+
+        asyncio.run(verify_section_heights())
+
+    def test_playback_error_is_rendered_in_playing_section(self) -> None:
+        class EmptyStations:
+            def find_all_by_keywords(self, keywords):
+                return []
+
+        class Settings:
+            def save(self, key, value):
+                pass
+
+        class Player:
+            def get_state(self):
+                return PlaybackState.STOPPED
+
+            def get_now_playing(self):
+                return ""
+
+            def get_error(self):
+                return ""
+
+        async def verify_error_display() -> None:
+            app = CoraApp(EmptyStations(), Settings(), Player())
+            with patch("cora.tui.terminal_is_large_enough", return_value=True):
+                async with app.run_test() as pilot:
+                    await pilot.pause()
+                    app.state.active_station = station(1, "Broken Stream")
+                    app.state.update_playback(PlaybackState.ERROR, "Unable to play this station", "")
+                    app._render()
+                    self.assertTrue(app.query_one("#playing").has_class("error"))
+                    self.assertIn("Unable to play this station", str(app.query_one("#playing").render()))
+
+        asyncio.run(verify_error_display())
+
     def test_keyboard_shortcuts_work_when_search_is_hidden(self) -> None:
         stations = [
             station(1, "Jazz One"),

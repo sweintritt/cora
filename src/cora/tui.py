@@ -38,10 +38,9 @@ class CoraApp(App[None]):
     Screen { background: #282C34; color: #ABB2BF; }
     #station-list, #playing, #history, #status { border: round #ABB2BF; }
     #station-list { height: 1fr; }
-    #panels { height: 7; }
+    #panels { height: 4; }
     #playing, #history { width: 1fr; height: 1fr; padding: 0 1; }
     #status { height: 3; color: #56B6C2; padding: 0 1; }
-    .selected { color: #61AFEF; text-style: bold; }
     .muted { color: #5C6370; }
     .playing { color: #98C379; }
     .loading { color: #E5C07B; }
@@ -281,10 +280,9 @@ class CoraApp(App[None]):
         current = escape(self.state.history[0]) if self.state.history else ""
         error = escape(self.state.playback_error) if state is PlaybackState.ERROR else ""
         playing = self.query_one("#playing", Static)
+        playing.set_classes(self._state_class(state))
         playing.border_title = state.value
-        playing.update(
-            f"[{self._state_class(state)}]{state.value}[/]\n{station}\n{error or current}"
-        )
+        playing.update(f"{station}\n{error or current}")
         history = self.state.history + [""] * (4 - len(self.state.history))
         self.query_one("#history", Static).update("\n".join(escape(entry) for entry in history))
 
@@ -306,7 +304,7 @@ class CoraApp(App[None]):
 
     def _visible_rows(self) -> int:
         """Return the number of station rows that fit in the terminal."""
-        return max(1, self.size.height - 13)
+        return max(1, self.size.height - 10)
 
     @staticmethod
     def _truncate(value: str, width: int) -> str:
