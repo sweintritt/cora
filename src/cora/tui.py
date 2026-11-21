@@ -38,7 +38,7 @@ class CoraApp(App[None]):
     Screen { background: #282C34; color: #ABB2BF; }
     #station-list, #playing, #history, #status { border: round #ABB2BF; }
     #station-list { height: 1fr; }
-    #panels { height: 4; }
+    #panels { height: 6; }
     #playing, #history { width: 1fr; height: 1fr; padding: 0 1; }
     #status { height: 3; color: #56B6C2; padding: 0 1; }
     .muted { color: #5C6370; }
