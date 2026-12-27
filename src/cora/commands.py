@@ -43,8 +43,10 @@ def add_commands() -> argparse.ArgumentParser:
 
     play_parser = subparsers.add_parser(
         'play', help='Play a station given by ID or list of keywords')
+    play_parser.add_argument('--normalize', action='store_true',
+                             help="Reduce volume jumps with VLC's volume normalizer")
     play_parser.add_argument('keywords',
-                        nargs=argparse.REMAINDER,
+                        nargs='+',
                         help="""
                         An ID or a list of keywords.
 
@@ -138,7 +140,7 @@ def cmd_play(args: Sequence[str], stations: Stations, settings: Settings, player
     else:
         logger.info("playing %s", station.name.strip())
         try:
-            player.set_url(station.urls[url_index])
+            player.set_url(station.urls[url_index], normalize=args.normalize)
             settings.save(__LAST_PLAYED__, station.id)
             player.play()
             playing = True

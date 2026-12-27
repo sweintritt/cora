@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added `cora play --normalize` to reduce jumps in volume during playback.
+
 ### Fixed
 
 - The order of keywords is no not relevant to find stations.

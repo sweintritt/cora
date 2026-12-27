@@ -19,9 +19,14 @@ class Player:
         self.timer = None
         self.playing_title = None
 
-    def set_url(self, url) -> None:
+    def set_url(self, url, normalize: bool = False) -> None:
         logger.debug("url:" + url)
-        self.player = vlc.MediaPlayer(url)
+        options = []
+        if normalize:
+            # LibVLC 3's media player does not inherit --audio-filter.
+            # Filter decoded PCM and play it locally without lossy re-encoding.
+            options.append(":sout=#transcode{acodec=fl32,afilter=normvol}:display")
+        self.player = vlc.MediaPlayer(url, *options)
 
     def play(self) -> None:
         self.play_thread = threading.Thread(target=self.player.play)

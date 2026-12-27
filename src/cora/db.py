@@ -11,9 +11,7 @@ class Db:
         self.cursor = None
 
     def open(self, file: str) -> None:
-        self.connection = sqlite3.connect(file)
-        self.connection.isolation_level = None
-        self.cursor = self.connection.cursor()
+        self.user(sqlite3.connect(file))
 
     def user(self, connection: sqlite3.Connection) -> None:
         self.connection = connection

@@ -16,10 +16,9 @@ class Settings(Db):
     Store and retrieve settings
     """
 
-    def open(self, file) -> None:
-        super().open(file)
+    def user(self, connection) -> None:
+        super().user(connection)
         self.execute(__CREATE_TABLE_SQL__)
-        self.connection.commit()
 
     def get(self, key: str) -> str:
         result = self.cursor.execute(__GET_SETTING_SQL__, (key,))

@@ -77,6 +77,16 @@ August Rush (Mark Mancina) - Augusts Rhapsody
 
 While playing cora will list the played songs. To stop, just press _enter_ or _ctrl-c_
 
+## Normalize volume
+
+Use `--normalize` to reduce jumps in volume, for example when a commercial
+starts. This enables VLC's volume normalizer for the current playback only.
+
+```bash
+$ cora play --normalize 25719
+$ cora play --normalize last
+```
+
 ## Select a specific url
 
 If you want to select a specific url of the station, shown by the output of the `show`
@@ -144,13 +154,14 @@ and the `--help` option with a command to see all about a specific command
 
 ```bash
 $ cora play --help
-usage: cora play [-h] ...
+usage: cora play [-h] [--normalize] keywords [keywords ...]
 
 positional arguments:
-  keywords    An ID or a list of keywords
+  keywords     An ID or a list of keywords
 
 options:
-  -h, --help  show this help message and exit
+  -h, --help   show this help message and exit
+  --normalize  Reduce volume jumps with VLC's volume normalizer
 ```
 
 ## Install
